@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gold-50 text-gray-800 font-jakarta antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-gold-900;
+  }
+}
