@@ -49,6 +49,8 @@ function App() {
   const { 
     ingredients, 
     updateIngredient, 
+    addIngredient,
+    deleteIngredient,
     addTransaction 
   } = useIngredients();
 
@@ -280,6 +282,8 @@ function App() {
             ingredients={ingredients}
             recipes={recipes}
             onUpdateIngredient={updateIngredient}
+            onAddIngredient={addIngredient}
+            onDeleteIngredient={deleteIngredient}
             onAddTransaction={addTransaction}
           />
         </div>

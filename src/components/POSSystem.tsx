@@ -10,7 +10,9 @@ interface POSSystemProps {
   ingredients: Ingredient[];
   recipes: Recipe[];
   onSaleComplete: (sale: Sale) => void;
-  onUpdateIngredient: (ingredient: Ingredient) => void;
+  onUpdateIngredient: (ingredient: Ingredient) => Promise<Ingredient>;
+  onAddIngredient: (ingredient: Omit<Ingredient, 'id'>) => Promise<Ingredient>;
+  onDeleteIngredient: (ingredientId: string) => Promise<void>;
   onAddTransaction: (transaction: Omit<IngredientTransaction, 'id'>) => Promise<void>;
 }
 
@@ -21,6 +23,8 @@ export const POSSystem: React.FC<POSSystemProps> = ({
   recipes,
   onSaleComplete,
   onUpdateIngredient,
+  onAddIngredient,
+  onDeleteIngredient,
   onAddTransaction,
 }) => {
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
@@ -372,6 +376,8 @@ export const POSSystem: React.FC<POSSystemProps> = ({
           <InventoryManagement
             ingredients={ingredients}
             onUpdateIngredient={onUpdateIngredient}
+            onAddIngredient={onAddIngredient}
+            onDeleteIngredient={onDeleteIngredient}
             onAddTransaction={onAddTransaction}
           />
         )}

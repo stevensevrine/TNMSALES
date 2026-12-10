@@ -3,6 +3,24 @@ import { supabase } from '../lib/supabase';
 import { notifyInventoryTransaction } from '../lib/discord';
 import type { Ingredient, IngredientTransaction } from '../types';
 
+interface IngredientRow {
+  id: string;
+  name: string;
+  unit: Ingredient['unit'];
+  stock: number | string | null;
+  minimum_stock: number | string | null;
+  category: Ingredient['category'];
+}
+
+const mapIngredientFromDb = (row: IngredientRow): Ingredient => ({
+  id: row.id,
+  name: row.name,
+  unit: row.unit,
+  stock: Number(row.stock) || 0,
+  minimumStock: Number(row.minimum_stock) || 0,
+  category: row.category,
+});
+
 export function useIngredients() {
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -21,7 +39,7 @@ export function useIngredients() {
         .order('name');
       
       if (error) throw error;
-      setIngredients(data || []);
+      setIngredients((data || []).map(mapIngredientFromDb));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
       console.error('Error fetching ingredients:', err);
@@ -35,8 +53,11 @@ export function useIngredients() {
       const { data, error } = await supabase
         .from('ingredients')
         .update({
+          name: ingredient.name,
+          unit: ingredient.unit,
           stock: ingredient.stock,
-          minimum_stock: ingredient.minimumStock
+          minimum_stock: ingredient.minimumStock,
+          category: ingredient.category
         })
         .eq('id', ingredient.id)
         .select()
@@ -44,14 +65,59 @@ export function useIngredients() {
 
       if (error) throw error;
 
+      const updated = mapIngredientFromDb(data);
       setIngredients(prev => 
-        prev.map(ing => ing.id === ingredient.id ? { ...ing, stock: ingredient.stock } : ing)
+        prev.map(ing => ing.id === ingredient.id ? updated : ing)
       );
       
-      return data;
+      return updated;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
       console.error('Error updating ingredient:', err);
+      throw err;
+    }
+  };
+
+  const addIngredient = async (ingredient: Omit<Ingredient, 'id'>) => {
+    try {
+      setError(null);
+      const { data, error } = await supabase
+        .from('ingredients')
+        .insert([{
+          name: ingredient.name,
+          unit: ingredient.unit,
+          stock: ingredient.stock,
+          minimum_stock: ingredient.minimumStock,
+          category: ingredient.category
+        }])
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      const created = mapIngredientFromDb(data);
+      setIngredients(prev => [...prev, created].sort((a, b) => a.name.localeCompare(b.name)));
+      return created;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      console.error('Error adding ingredient:', err);
+      throw err;
+    }
+  };
+
+  const deleteIngredient = async (ingredientId: string) => {
+    try {
+      setError(null);
+      const { error } = await supabase
+        .from('ingredients')
+        .delete()
+        .eq('id', ingredientId);
+
+      if (error) throw error;
+      setIngredients(prev => prev.filter(ing => ing.id !== ingredientId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      console.error('Error deleting ingredient:', err);
       throw err;
     }
   };
@@ -123,6 +189,8 @@ export function useIngredients() {
   return { 
     ingredients, 
     updateIngredient, 
+    addIngredient,
+    deleteIngredient,
     addTransaction, 
     error, 
     loading,
