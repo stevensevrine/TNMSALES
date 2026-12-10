@@ -2,11 +2,11 @@ import { Sale, EmployeeRequest, IngredientTransaction, MenuItem } from '../types
 
 // Discord webhook URLs for different events
 const WEBHOOKS = {
-  sales: 'https://discord.com/api/webhooks/1580376013005652109/VzPA4XKU0s_rbUXUp9kWwB7M7kX25wVvpXEl-v0fRnwMPqyz-hBDYjX0ijPsVQrAvgBf',
-  requests: 'https://discord.com/api/webhooks/1397906042599374931/Z0SP0ERq2kKWwvFQb3cwrQSY1vwaoVcSAF8Wl_fpPQ0j9wS0iNjtyXi5kFzbSf5opdCi',
-  stockIn: 'https://discord.com/api/webhooks/1397905927335706735/Kd-Ve8o6trBVa_pyLrgCwR8MC89Cr8GALvNpF1UXF3vrWXavpQqvXZnWgeKk6bAXn8dE',
-  stockOut: 'https://discord.com/api/webhooks/1397905830300614730/juem4-EvgBye0yP7S5G8p6EdrE2-SWwfigixpP8DEDTfVr5XoOJ-sqr4Yu0_47s7PUva',
-  menuStock: 'https://discord.com/api/webhooks/1397905598359797831/bwvlANaHqe7vHDpB7xSilMDmOrY3a9e-x-v3a2_Wpp9BKq4DHUuAGbSr87MPWWR-LB6x'
+  sales: 'https://discord.com/api/webhooks/1580403239038357524/mFPpXmnQNnYvHcb9T_GrZHcFckvt6W2gwB2lLPyt5pvSlC8Xsr5k5xfWtvewZpgu5VbR',
+  requests: 'https://discord.com/api/webhooks/1580405893277941850/lovv9l9W4kfmjCmm5Ptx-vR3TwoXkcVIB-6fF2DuKpw0lmabezhbH3l445rlLwaNDqGF',
+  stockIn: 'https://discord.com/api/webhooks/1580403952539668530/Fh_iYhbwXTBf0Ae9uNewwmAkxyXyiYlBIa0pOKtTHZ3wXDoaswZ2GA5-zbjUJdzU-KFJ',
+  stockOut: 'https://discord.com/api/webhooks/1580404145997750373/m1DFxMzg0ZWpic0EZRiWJ5cgYy2PB8P6mNZklK8WJBU1QYi6g4IqqyuzGly9eSQXhzhn  ',
+  menuStock: 'https://discord.com/api/webhooks/1580407863967355031/qg1LoekIY5l0YPiviysAvxglSudCe7gD3_DFP-z-0_SwQMEoJ1p6nRsdxGsb_1vIYyVU'
 };
 
 interface WebhookMessage {
